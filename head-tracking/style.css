@@ -1,0 +1,29 @@
+:root { --ink: #f1eee4; --room: #20302b; --accent: #e9c46a; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--room); color: var(--ink);
+  font: 16px/1.45 system-ui, sans-serif; overscroll-behavior: none; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+/* Nicht display:none: iOS hält sonst das Video an. */
+#cam { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: 12px; width: 96px;
+  border-radius: 8px; transform: scaleX(-1); opacity: 0; pointer-events: none; }
+#cam.show { opacity: 1; }
+#status { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 16px; right: 124px; margin: 0; font-size: 14px; }
+section { position: fixed; left: 0; right: 0; bottom: 0; max-width: 480px; margin: 0 auto;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+#start::before, #controls::before { content: ""; position: fixed; inset: auto 0 0; height: 45%; z-index: -1; pointer-events: none;
+  background: linear-gradient(transparent, #14201ce6 70%); }
+#controls::before { height: 22%; }
+h1 { font-size: 26px; line-height: 1.15; margin: 0 0 8px; text-wrap: balance; }
+#start p { margin: 0 0 16px; }
+button { font: inherit; min-height: 44px; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  border: 1px solid #f1eee466; background: #20302bcc; color: var(--ink); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #20251b; font-weight: 600; }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#start button { width: 100%; margin-top: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.row button { flex: 1 1 auto; font-size: 14px; padding: 8px 10px; }
+label { display: block; font-size: 14px; }
+output { float: right; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; height: 32px; margin: 0; accent-color: var(--accent); }
